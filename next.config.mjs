@@ -1,12 +1,12 @@
 /** @type {import('next').NextConfig} */
-const isProd = process.env.NODE_ENV === "production";
+const isGHPages = process.env.GITHUB_ACTIONS === "true";
 
 const nextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
-  basePath: isProd ? "/portfolio" : "",
-  assetPrefix: isProd ? "/portfolio/" : "",
+  basePath: isGHPages ? "/portfolio" : "",
+  assetPrefix: isGHPages ? "/portfolio/" : "",
 };
 
 export default nextConfig;
